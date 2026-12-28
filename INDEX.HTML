@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Vasanth Digital Billing</title>
+</head>
+<body>
+ <h3>Vasanth Digital</h3>
+ <label>Product:</label>
+ <select id="productName">
+  <option value="Flex">Flex</option>
+  <option value="Vinyl Sticker">Vinyl Sticker</option>
+  <option value="Light Board Printing">Light Board Printing</option>
+  <option value="LED Sign Board">LED Sign Board</option>
+  <option value="Photo Frame">Photo Frame</option>
+  <option value="Studio Work">Studio Work</option>
+  <option value="Anvar Printing">Anvar Printing</option>
+ </select><br>
+ <input type="number" id="advance" placeholder="Advance Amount"><br>
+ <input type="number" id="balance" placeholder="Balance Amount"><br>
+ <button onclick="sendToWhatsApp()">Send via WhatsApp</button>
+
+ <script>
+ function sendToWhatsApp() {
+ let shop = "Vasanth Digital";
+ let product = document.getElementById('productName').value;
+ let adv = document.getElementById('advance').value;
+ let bal = document.getElementById('balance').value;
+ let phoneNumber = "6381110896";
+ 
+ let message = 'கடையின் பெயர்: ' + shop + '%0Aதயாரிப்பு: ' + product + '%0Aஅட்வான்ஸ்: ' + adv + '%0Aமீதி தொகை: ' + bal;
+ let url = 'https://wa.me/' + phoneNumber + '?text=' + message;
+ 
+ window.open(url, '_blank');
+ }
+ </script>
+</body>
+</html>
